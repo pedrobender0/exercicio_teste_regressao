@@ -6,18 +6,24 @@ class Conta:
         self.numero = numero
         self.cliente = cliente
         self.saldo = saldo_inicial
+        self.saldo_poupanca = 0
         self.historico = Historico()
 
-    # ADICIONE ESTE MÉTODO ABAIXO:
     def sacar(self, valor):
         if valor > 0 and self.saldo >= valor:
             self.saldo -= valor
             return True
         return False
 
-    # ADICIONE TAMBÉM O DEPOSITAR PARA O FUTURO:
     def depositar(self, valor):
         if valor > 0:
             self.saldo += valor
+            return True
+        return False
+    
+    def investir_poupanca(self, valor):
+        if valor > 0 and self.saldo >= valor:
+            self.saldo -= valor
+            self.saldo_poupanca += valor
             return True
         return False
